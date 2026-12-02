@@ -1,0 +1,10 @@
+collapse/module.driver.display_on_glcdc.1255491923=false
+collapse/module.driver.drw.474253245=false
+collapse/module.driver.hhid_on_usb.1568413830=false
+collapse/module.driver.i2c_on_iic_master.46740308=false
+collapse/module.driver.mipi_dsi.102982979=false
+collapse/module.driver.ospi_on_ospi_b.1932590622=false
+collapse/module.driver.uart_on_sci_b_uart.480609243=false
+collapse/module.lvgl.lvgl.1206371256=false
+collapse/module.middleware.rm_lvgl_port.783683701=false
+eclipse.preferences.version=1
