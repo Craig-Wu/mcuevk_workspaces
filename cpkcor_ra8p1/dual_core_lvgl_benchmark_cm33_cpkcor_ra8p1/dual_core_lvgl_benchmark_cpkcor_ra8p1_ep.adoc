@@ -1,0 +1,22 @@
+:imagesdir: images
+
+== 运行
+
+导入当前文件夹下的 e2studio_llvm 工程。或直接烧录本目录下的两个 hex 文件：
+
+* cpkcor_ra8p1_mipidsi_1024x600_rgb565_2drw_hwswlock30fps_cpu0.hex: CPU0 工程
+* cpkcor_ra8p1_mipidsi_1024x600_rgb565_2drw_hwswlock30fps_cpu1.hex: CPU1 工程
+
+再打开一个串口终端，波特率 2000000，数据位 8bit，停止位 1bit，无奇偶校验。最终都会在屏幕上显示如下结果
+
+[.text-center]
+--
+image::IMG_20261127_171148.jpg[role="thumb"]
+--
+
+屏幕支持触摸，可拖动屏幕查看列表其它信息。在串口终端中，也会以 csv 格式输出相同的数据信息，并额外输出对 GLCDC 的一些监控信息：
+
+[.text-center]
+--
+image::Snipaste_2026-11-27_17-14-17.png[role="thumb"]
+--
