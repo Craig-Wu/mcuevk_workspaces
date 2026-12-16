@@ -26,6 +26,7 @@
 #define I2C_LOGI(msg, ...)
 #define I2C_LOGW(msg, ...)
 #define I2C_LOGE(msg, ...)
+#define FSP_ERR_CHECK(v, p, msg, ...)	if ( v != 0 ) { if (p != NULL) { p->p_api->close(p->p_ctrl); return v; } }
 #define UNLIKE_RETURN(v, t, msg, ...)   if (v != t) { return v; }
 #endif
 

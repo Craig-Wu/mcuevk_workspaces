@@ -205,6 +205,18 @@
 extern "C" {
 #endif
 
+typedef enum {
+	USB_HID_TYPE_UNKNOW,
+	USB_HID_TYPE_KEYBOARD,
+	USB_HID_TYPE_MOUSE,
+} USB_HID_TypeEnum;
+
+typedef struct {
+	USB_HID_TypeEnum device_type;
+	uint32_t flag;
+	uint8_t data[64];
+} USB_HID_QueueContentType;
+
 extern const char * const g_usb_hid_bp_decode_string[2][HID_BP_CODE_STRING_LEN];
 
 bool HID_CodeIsKeypad(uint8_t code);

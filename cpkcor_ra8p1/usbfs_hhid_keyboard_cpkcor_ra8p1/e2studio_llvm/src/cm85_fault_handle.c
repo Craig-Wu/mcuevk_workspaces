@@ -22,6 +22,28 @@ void __assert_func(const char * file, int line, const char * func, const char * 
     }
 }
 
+#if defined(__ARMCOMPILER_VERSION)
+/**
+ * @brief	AC6 will remove __assert_func, redefine this assert so we can see msg by log
+ */
+void __aeabi_assert(const char *expr, const char *file, int line)
+{
+	__disable_irq();
+	LOG_PutsEndl("\r\n====== Assert Error ======");
+    LOG_PutsEndl("File:");
+    LOG_Puts(file);
+	LOG_PrintfEndl(" at line: %d", line);
+	LOG_Puts("Assert: ");
+    LOG_PutsEndl(expr);
+	while (1) {
+        R_IOPORT_PinWrite(g_ioport.p_ctrl, USER_LED, BSP_IO_LEVEL_HIGH);
+		R_BSP_SoftwareDelay(200, BSP_DELAY_UNITS_MILLISECONDS);
+		R_IOPORT_PinWrite(g_ioport.p_ctrl, USER_LED, BSP_IO_LEVEL_LOW);
+		R_BSP_SoftwareDelay(200, BSP_DELAY_UNITS_MILLISECONDS);
+    }
+}
+#endif
+
 #if !defined(__clang_version__) && !defined(__ARMCOMPILER_VERSION)
 #pragma GCC diagnostic ignored "-Wformat="
 #endif
