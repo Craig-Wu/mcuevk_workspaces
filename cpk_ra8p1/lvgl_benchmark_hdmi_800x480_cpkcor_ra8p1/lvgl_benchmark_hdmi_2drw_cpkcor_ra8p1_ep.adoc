@@ -1,0 +1,17 @@
+:imagesdir: images
+
+== 运行
+
+通过 e^2^studio 导入或直接烧录本目录下的 cpk_ra8p1_hdmi_800x480_rgb565_2drw_hw60_swlock30fps_nc.hex。打开一个串口终端，波特率 2000000，数据位 8bit，停止位 1bit，无奇偶校验。烧录后屏幕会开始显示 LVGL 的 benchmark 内容，在结束后，在显示器上会显示如下结果
+
+[.text-center]
+--
+image::IMG_20261216_175314.jpg[role="thumb"]
+--
+
+屏幕中间的小圆圈为鼠标光标，仅在插入鼠标时显示，若移除鼠标，光标也会消失。若插入了鼠标，则可按住鼠标左键然后拖动鼠标来移动屏幕查看列表其它信息。在串口终端中，也会以 csv 格式输出相同的数据信息，并额外输出对 GLCDC 的一些监控信息：
+
+[.text-center]
+--
+image::Snipaste_2026-12-16_17-55-50.png[role="thumb"]
+--

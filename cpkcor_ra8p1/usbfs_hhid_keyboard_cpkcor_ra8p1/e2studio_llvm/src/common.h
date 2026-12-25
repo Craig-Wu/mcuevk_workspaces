@@ -6,7 +6,6 @@
 #include "queue.h"
 
 #define USB_DATA_QUEUE_LEN	16
-#define USB_DATA_QUEUE_SIZE	8
 
 #ifdef __cplusplus
 extern "C" {
